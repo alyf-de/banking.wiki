@@ -13,17 +13,12 @@
 
 **Note**: Our improved Bank Reconciliation Tool is free to use and compatible with other bank integrations. To connect your bank account, you'll need a paid subscription. Visit [banking.alyf.de](https://banking.alyf.de/banking-pricing) to check out the pricing and sign up.
 
-## Table of Contents
+## Explore
 
 - [Country and Bank Coverage](#country-and-bank-coverage)
 - [Installation](#installation)
-- [Getting Started](#getting-started)
-- [Fetching a Bank and Bank Accounts](#fetching-a-bank-and-bank-accounts)
-	- [Test Values](#test-values)
-- [Fetching Bank Transactions](#fetching-bank-transactions)
-	- [Manually Fetching/Syncing Transactions](#manually-fetchingsyncing-transactions)
-	- [Automatic Transaction fetch/sync](#automatic-transaction-fetchsync)
-- [Bank Consent (Important)](#bank-consent)
+- [Banking Integration](https://github.com/alyf-de/banking/wiki/Banking-Integration)
+
 
 ## Country and Bank Coverage
 
