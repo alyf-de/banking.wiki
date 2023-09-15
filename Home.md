@@ -5,60 +5,23 @@
 
 <div align="center">
 <p><b>ALYF Banking</b> is a seamless solution for connecting your bank accounts with ERPNext.</p>
-
-<p>This app is designed to simplify your financial management by effortlessly fetching transactions from thousands of banks and integrating them directly into your ERPNext system. Say goodbye to manual data entry and time-consuming reconciliations ✨</p>
-
-<p>Experience the ease of automation and gain better control over your finances with the ultimate banking integration app for ERPNext users.</p>
 </div>
 
-##
-**Note**: Our improved Bank Reconciliation Tool is free to use and compatible with other bank integrations. To connect your bank account, you'll need a paid subscription. Visit [banking.alyf.de](https://banking.alyf.de/banking-pricing) to check out the pricing and sign up.
-##
+The feature set contains a new and improved Bank Reconciliation Tool for blazing fast reconciliations ⚡️ along with a Banking Integration for a fully automated bank syncing experience.
 
 ### Explore
 
-- [Country and Bank Coverage](#country-and-bank-coverage)
-- [Installation](#installation)
 - [Banking Integration](https://github.com/alyf-de/banking/wiki/Banking-Integration)
+  - [Fetching a Bank and Bank Accounts](https://github.com/alyf-de/banking/wiki/Banking-Integration#fetching-a-bank-and-bank-accounts)
+	- [Test Values](https://github.com/alyf-de/banking/wiki/Banking-Integration#test-values)
+  - [Fetching Bank Transactions](https://github.com/alyf-de/banking/wiki/Banking-Integration#fetching-bank-transactions)
+	- [Manually Fetching/Syncing Transactions](https://github.com/alyf-de/banking/wiki/Banking-Integration#manually-fetchingsyncing-transactions)
+	- [Automatic Transaction fetch/sync](https://github.com/alyf-de/banking/wiki/Banking-Integration#automatic-transaction-fetchsync)
+  - [Bank Consent (Important)](https://github.com/alyf-de/banking/wiki/Banking-Integration#bank-consent)
 - [Bank Reconciliation Tool Beta](https://github.com/alyf-de/banking/wiki/Bank-Reconciliation-Tool-Beta) ✨
+  - [Update Transactions](https://github.com/alyf-de/banking/wiki/Bank-Reconciliation-Tool-Beta#update-transaction-details)
+  - [Reconcile Transactions](https://github.com/alyf-de/banking/wiki/Bank-Reconciliation-Tool-Beta#reconcile-a-transaction)
+  - [Create Vouchers](https://github.com/alyf-de/banking/wiki/Bank-Reconciliation-Tool-Beta#create-a-voucher)
+  - [Auto Reconcile](https://github.com/alyf-de/banking/wiki/Bank-Reconciliation-Tool-Beta#auto-reconcile)
 
 
-## Country and Bank Coverage
-
-Currently, we [support more than 15.000 banks from the following countries](https://portal.openbanking.klarna.com/bank-matrix).
-
-- 🇦🇹 Austria
-- 🇧🇪 Belgium
-- 🇭🇷 Croatia
-- 🇨🇿 Czech Republic
-- 🇩🇰 Denmark
-- 🇪🇪 Estonia
-- 🇫🇮 Finland
-- 🇫🇷 France
-- 🇩🇪 Germany
-- 🇭🇺 Hungary
-- 🇮🇪 Ireland
-- 🇮🇹 Italy
-- 🇱🇻 Latvia
-- 🇱🇹 Lithuania
-- 🇱🇺 Luxembourg
-- 🇲🇹 Malta
-- 🇳🇱 Netherlands
-- 🇳🇴 Norway
-- 🇵🇱 Poland
-- 🇵🇹 Portugal
-- 🇷🇴 Romania
-- 🇸🇰 Slovakia
-- 🇪🇸 Spain
-- 🇸🇪 Sweden
-- 🇨🇭 Switzerland
-- 🇬🇧 United Kingdom
-
-## Installation
-
-Install [via Frappe Cloud](https://frappecloud.com/marketplace/apps/banking) or on your local bench:
-
-```bash
-bench get-app https://github.com/alyf-de/banking.git
-bench --site <sitename> install-app banking
-```
