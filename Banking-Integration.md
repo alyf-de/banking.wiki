@@ -1,12 +1,21 @@
 > As an end user, you must get in touch with an authorized service provider who can provide you with the necessary API Token to get started. You can start by visiting [banking.alyf.de](https://banking.alyf.de/banking-pricing)
 
+## Contents:
+
+- [Fetching a Bank and Bank Accounts](#fetching-a-bank-and-bank-accounts)
+	- [Test Values](#test-values)
+- [Fetching Bank Transactions](#fetching-bank-transactions)
+	- [Manually Fetching/Syncing Transactions](#manually-fetchingsyncing-transactions)
+	- [Automatic Transaction fetch/sync](#automatic-transaction-fetchsync)
+- [Bank Consent (Important)](#bank-consent)
+
+## 
 
 Go to **Banking Settings**:
 
-- Once **Enabled** is checked, the **Customer ID** and **API Token** (given by your service provider) must be filled in.
-- **Save** 
-
-Now you are good to go!
+- Check **Enabled**
+- Fill in the **Customer ID** and **API Token** (mailed by your service provider).
+- **Save** and you are good to go!
 
 ## Fetching a Bank and Bank Accounts
 
