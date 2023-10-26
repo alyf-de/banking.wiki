@@ -1,5 +1,3 @@
-> As an end user, you must get in touch with an authorized service provider who can provide you with the necessary API Token to get started. You can start by visiting [banking.alyf.de](https://banking.alyf.de/banking-pricing)
-
 ## Contents:
 
 - [Fetching a Bank and Bank Accounts](#fetching-a-bank-and-bank-accounts)
@@ -15,6 +13,9 @@ Go to **Banking Settings**:
 
 - Check _Enabled_
 - Fill in the _Customer ID_ and _Portal API Token_ you have received by email.
+
+    If you don't have an API token yet, you can get one at [banking.alyf.de](https://banking.alyf.de/banking-pricing).
+
 - Click the "Save" button and you are good to go!
 
 ## Fetching a Bank and Bank Accounts
