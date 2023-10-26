@@ -9,6 +9,4 @@
 
 The feature set contains a new and improved Bank Reconciliation Tool for blazing fast reconciliations ⚡️ along with a Banking Integration for a fully automated bank syncing experience.
 
-Please use the navigation and search on the right side to find what you're interested in.
-
-
+Please use the navigation and search on the right side ➡️ (or, if you're on mobile, below ⬇️) to find what you're interested in.
