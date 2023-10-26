@@ -1,3 +1,5 @@
+## Configure the Banking Settings
+
 Go to **Banking Settings**:
 
 - Check _Enabled_
