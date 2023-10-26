@@ -11,6 +11,8 @@ Go to **Banking Settings**:
 
 ## Fetching a Bank and Bank Accounts
 
+> Before syncing your bank transactions, consider setting up ["Automatic Party Matching"](https://docs.erpnext.com/docs/user/manual/en/bank-reconciliation#3-2-3-automatic-party-matching-for-bank-transactions) to improve the bank reconciliation experience. Please go through the link to determine if this feature benefits your organization.
+
 Click on the "Link Bank and Accounts" button on the settings page, and follow the prompts.
 
 - Select the _Company_ who owns the bank account
