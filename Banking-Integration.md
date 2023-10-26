@@ -13,19 +13,28 @@
 
 Go to **Banking Settings**:
 
-- Check **Enabled**
-- Fill in the **Customer ID** and **API Token** (mailed by your service provider).
-- **Save** and you are good to go!
+- Check _Enabled_
+- Fill in the _Customer ID_ and _Portal API Token_ you have received by email.
+- Click the "Save" button and you are good to go!
 
 ## Fetching a Bank and Bank Accounts
 
-The creation of a Bank and its Bank Accounts are handled by the integration.
+Click on the "Link Bank and Accounts" button on the settings page, and follow the prompts.
 
-Click on the **Sync Bank and Accounts** button on the settings page, and follow the prompts.
+- Select the _Company_ who owns the bank account
+- Set the _Start Date_ to the current date
+
+    If you're planning to sync older transactions, please note that these will count against your transaction limit of the current billing period. If the _Start Date_ is left empty, the start of the fiscal year will be used.
+
+- Click on "Continue"
+
+Now you should see a screen where you can select your country and bank. Then you can enter your online banking credentials.
 
 <img width="75%" src="https://user-images.githubusercontent.com/25857446/208404531-6a292b38-385c-4eff-984c-b288f35b7d88.gif"/>
 
-### Test values
+<details>
+<summary>Test values for developers</summary>
+
 - Select the country as `Deutschland`
 - Select `Demo Bank`
 - Select the Online Banking method as `Demo Bank PSD2`
@@ -34,25 +43,29 @@ Click on the **Sync Bank and Accounts** button on the settings page, and follow 
 
 For more test values and scenarios visit https://docs.openbanking.klarna.com/xs2a/test-bank-psd2.html
 
-**The Bank and Bank Accounts will be created automatically at the end of the flow.**
+</details>
 
-> **Note:** This entire process of authentication with the Bank will be required once every quarter. More on this below
+A **Bank** and **Bank Account** will be created automatically, the first time you complete the authorization flow.
+
+> **Note:** This entire process of authentication with the Bank will be required once every quarter. More on this below.
 
 ## Fetching Bank Transactions
-Bank Transactions can be manually or automatically fetched/synced.
 
-### Manually fetching/syncing transactions
+Bank Transactions can be manually or automatically fetched.
+
+### Manually fetching transactions
+
 Manually fetching transactions is currently only supported for one account at a time.
 
-- Click on **Sync Transactions** on the settings page.
-- Select the Bank Account whose transactions must be synced. Click on **Continue**
+- Open the **Banking Settings**
+- Click on "Sync" > "Transactions"
+- Select the _Bank Account_ whose transactions should be fetched and click on "Sync".
 
-The transactions are enqueued to be fetched in the background. This job could be time-consuming depending on the amount of transactions
+The transactions are enqueued to be fetched in the background. This job could be time-consuming depending on the amount of transactions. After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
 
-### Automatic Transaction fetch/sync
-By default, a daily scheduled job will refresh Bank Accounts' data and fetch their transactions. This does not require any user intervention
+### Automatically fetching transactions
 
-**The transactions can be checked in the Bank Transactions List.**
+By default, a daily scheduled job will refresh **Bank Accounts**' data and fetch their transactions. This does not require any user intervention. The transactions can be seen in the **Bank Transactions** list.
 
 > **Note:** The first bank transaction sync will consider the start date as the start of the current fiscal year
 
