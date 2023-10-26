@@ -93,4 +93,4 @@ Once the consent period concludes, you'll need to renew your authorization. This
 
 #### How secure is this consent token?
 
-The consent token, which facilitates ERPNext's authentication with your bank, is securely encrypted. It resides on your ERPNext instance, is always transferred in encrypted form, and is refreshed after every transaction that employs it.
+The consent token, which facilitates ERPNext's authentication with your bank, is securely encrypted. It resides encrypted on your ERPNext instance, is always transferred through encrypted channels, and is refreshed after every transaction that employs it.
