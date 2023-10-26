@@ -1,12 +1,3 @@
-> Before using the tool, consider setting up ["Automatic Party Matching"](https://docs.erpnext.com/docs/user/manual/en/bank-reconciliation#3-2-3-automatic-party-matching-for-bank-transactions) to improve the reconciliation experience. Please go through the link to determine if this feature benefits your organisation.
-
-## Contents
-- [Update Transactions](#update-transaction-details)
-- [Reconcile Transactions](#reconcile-a-transaction)
-- [Create Vouchers](#create-a-voucher)
-- [Auto Reconcile](#auto-reconcile)
-##
-
 Once all your Bank Transactions are synced into ERPNext, you can reconcile them with your existing vouchers. On your workspace sidebar, **go to**:
 
 > Accounting > ALYF Banking > Bank Reconciliation
