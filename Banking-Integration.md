@@ -67,24 +67,30 @@ The transactions are enqueued to be fetched in the background. This job could be
 
 By default, a daily scheduled job will refresh **Bank Accounts**' data and fetch their transactions. This does not require any user intervention. The transactions can be seen in the **Bank Transactions** list.
 
-> **Note:** The first bank transaction sync will consider the start date as the start of the current fiscal year
+> **Note:** The first bank transaction sync will consider the start date set while connecting your account.
 
 ## Bank Consent
 
-Once you finish syncing Bank and Bank Accounts by entering your bank credentials, you have essentially given the app consent (for a limited time) to access your bank account's data.
+Once you finish syncing **Bank** and **Bank Accounts** by entering your bank credentials, you have given the app consent to read your bank account's data for a limited time.
 
-Consent is stored in the form of a 'Bank Consent' record. The expiry of the consent is also visible in the Bank Consent record.
+Consent is stored in the form of a **Bank Consent** record. The expiry date of the consent is also visible in the **Bank Consent** record.
 
 #### What data am I consenting to share?
-You will be consenting to share:
-- The list of accounts (and account data) under your bank customer ID (whose credentials you entered)
-- Bank Transactions and their data (reference number, account, amount, counterparty, etc.) linked to the accounts above, from the start of the current fiscal year
 
-#### How long is the consent active?
-The consent expiry is set for 90 days from the day of creation (approximately 1 quarter). Until it expires, no user intervention is required to fetch data.
+By providing consent, you will be sharing:
 
-#### What do I do once the consent expires?
-Once the consent expires, you will have to give explicit consent again by [resyncing bank and bank accounts](#fetching-a-bank-and-bank-accounts).
+- A list of bank accounts associated with your online banking.
+- Transaction details for each account (including reference numbers, account details, transaction amounts, counterparties, etc.) starting from the date you specified during initial setup.
+- The balances of your bank accounts.
 
-#### Is this consent token safe?
-It is safely encrypted and is also refreshed after every request that uses it.
+#### For how long is my consent valid?
+
+Your consent will remain active for 90 days from its creation date, roughly equivalent to one quarter. During this period, there's no need for additional user intervention to retrieve data.
+
+#### What should I do after the consent expires?
+
+Once the consent period concludes, you'll need to renew your authorization. This can be done by [linking your Bank and Accounts](#fetching-a-bank-and-bank-accounts) via the **Banking Settings**.
+
+#### How secure is this consent token?
+
+The consent token, which facilitates ERPNext's authentication with your bank, is securely encrypted. It resides on your ERPNext instance, is always transferred in encrypted form, and is refreshed after every transaction that employs it.
