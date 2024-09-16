@@ -88,3 +88,11 @@ Once the consent period concludes, you'll need to renew your authorization. This
 #### How secure is this consent token?
 
 The consent token, which facilitates ERPNext's authentication with your bank, is securely encrypted. It resides encrypted on your ERPNext instance, is always transferred through encrypted channels, and is refreshed after every transaction that employs it.
+
+## Common errors
+
+### BankingError: 'from_date' must be equal or after 'from_date' specified in consent scope
+
+In the **Bank Account**, we store the _Last Integration Date_. When syncing transactions, we fetch only those transactions which are newer than the _Last Integration Date_. At the same time, the **Bank Conset** has a _Consent Start Date_. It cannot be used to fetch transactions prior to the start date. If, for some reason, the _Last Integration Date_ is older than the _Consent Start Date_, you'll see this error.
+
+You can resolve this error by adjusting the _Last Integration Date_ in the **Bank Account** and/or re-connecting your bank account through **Banking Settings** > "Link Bank and Account".
