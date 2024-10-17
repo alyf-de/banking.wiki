@@ -21,6 +21,8 @@ Once the agreement is signed, your bank will send a letter with the EBICS parame
 
 Please make sure you have this information at hand before proceeding.
 
+![bank_params](https://github.com/user-attachments/assets/5c87ea4d-4dac-45ea-a978-e741ecb2e21e)
+
 ## Set up the Bank
 
 If you don't have one already, please create a new **Bank** in ERPNext and enter the following information:
@@ -88,6 +90,9 @@ After clicking the "Initialize" button, you will find an "EBICS initialization l
 ### Verify Bank Keys
 
 After the bank has verified the keys, it's your turn to verify the bank's keys. In the first letter you receive from the bank, you will find a fingerprint of the bank's keys. Please click on "Verify Bank Keys" in the **EBICS User** record. Your ERPNext instance will fetch the bank's keys and show them to you. Please compare the fingerprint with the one you received from the bank. If they match, click "Yes" to confirm the bank's keys. If they don't match, please click "No" and contact your bank.
+
+![confirm_bank_keys](https://github.com/user-attachments/assets/5a70fc01-236e-4d0e-8778-3da17d21c93f)
+
 
 If everything went well, you should see the fields _Initialized_ and _Bank Keys Activated_ both enabled. This means you are now ready to download your bank statements.
 
