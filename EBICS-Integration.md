@@ -65,11 +65,13 @@ The _Customer ID_ and _Portal API Token_ are used to identify your subscription 
 
 The _Fintech Licensee Name_ and _Fintech License Key_ are used for unlocking the ebics library, which is a proprietary third party software we are licensing for you.
 
-**Note**: Neither we nor the developers of the ebics library will have access to your EBICS keys or your bank account data. All sensitive data is transferred directly between your ERPNext instance and your bank and stored only on your ERPNext instance.
+> [!NOTE]
+> Neither we nor the developers of the ebics library will have access to your EBICS keys or your bank account data. All sensitive data is transferred directly between your ERPNext instance and your bank and stored only on your ERPNext instance.
 
 ## Create a new EBICS User
 
-**Note**: We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
+> [!NOTE]
+> We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
 
 Please create a new **EBICS User** in ERPNext and enter the following information:
 
