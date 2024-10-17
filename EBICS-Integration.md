@@ -111,3 +111,7 @@ After a while (not more than a few minutes), you should see new entries in your 
 
 > [!WARNING]
 > If you are switching from our previous banking provider (Kosma), please take special care to ensure that the dates don't overlap. As the transaction ID's of both services are different, we cannot avoid duplicate bank transactions if you re-download date ranges via EBICS that have already been downloaded via Kosma.
+
+## Secret keys
+
+Your EBICS keyring, which contains your encrypted keys as well as your bank's public keys is stored under `[YOUR_BENCH]/sites/[YOUR_SITE]/ebics_keyring.json`.
