@@ -114,4 +114,4 @@ After a while (not more than a few minutes), you should see new entries in your 
 
 ## Secret keys
 
-Your EBICS keyring, which contains your encrypted keys as well as your bank's public keys is stored under `[YOUR_BENCH]/sites/[YOUR_SITE]/ebics_keyring.json`. Thus, it is not included in your backup files.
+Your EBICS keyring, which contains your encrypted keys as well as your bank's public keys is stored under `[YOUR_BENCH]/sites/[YOUR_SITE]/ebics_keyring.json`. Thus, it will not be included in your regular site backups.
