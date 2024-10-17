@@ -89,6 +89,8 @@ Please save the **EBICS User** record and click the "Initialize" button. This wi
 
 After clicking the "Initialize" button, you will find an "EBICS initialization letter" attached in the sidebar. Please print this letter, sign it, and send it to your bank. Your bank will use this letter to verify the keys that were transmitted electronically. Once the bank has verified the keys, you can proceed with the next steps.
 
+![ini_letter](https://github.com/user-attachments/assets/9d9c125c-35d6-42ec-85b7-1e6edf08fa8f)
+
 ### Verify Bank Keys
 
 After the bank has verified the keys, it's your turn to verify the bank's keys. In the first letter you receive from the bank, you will find a fingerprint of the bank's keys. Please click on "Verify Bank Keys" in the **EBICS User** record. Your ERPNext instance will fetch the bank's keys and show them to you. Please compare the fingerprint with the one you received from the bank. If they match, click "Yes" to confirm the bank's keys. If they don't match, please click "No" and contact your bank.
