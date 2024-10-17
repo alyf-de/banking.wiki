@@ -110,4 +110,4 @@ To manually fetch transactions, please open the **EBICS User** record and click 
 After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
 
 > [!WARNING]
-> If you're switching from our previous banking provider (Kosma), please take special care to make sure that the dates do not overlap. Since the transaction ID's from both services are different, we cannot avoid duplicate **Bank Transactions** if you re-download date ranges via EBICS that have already been downloaded via Kosma.
+> If you are switching from our previous banking provider (Kosma), please take special care to ensure that the dates don't overlap. As the transaction ID's of both services are different, we cannot avoid duplicate bank transactions if you re-download date ranges via EBICS that have already been downloaded via Kosma.
