@@ -71,9 +71,6 @@ The _Fintech Licensee Name_ and _Fintech License Key_ are used for unlocking the
 
 ## Create a new EBICS User
 
-> [!NOTE]
-> We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
-
 Please create a new **EBICS User** in ERPNext and enter the following information:
 
 - _Full Name_: The name of the person in whose name the EBICS access was granted
@@ -85,6 +82,9 @@ Please create a new **EBICS User** in ERPNext and enter the following informatio
 - _Needs Cerificate_: This is untested and should usually be left unchecked. If you are based in France, you may need to aktivate this option.
 
 Please save the **EBICS User** record and click the "Initialize" button. This will create your keys for the EBICS communication and transmit them to your bank.
+
+> [!NOTE]
+> We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
 
 ### EBICS Initialization Letter
 
