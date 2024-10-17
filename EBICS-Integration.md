@@ -1,0 +1,102 @@
+EBICS (Electronic Banking Internet Communication Standard) allows companies to manage payments across multiple banks using a single, secure system. Widely used in Europe, EBICS is an open standard compatible with many ERP systems, making it easy for businesses to handle multi-bank payments and cash management.
+
+## Ask your bank for an EBICS access
+
+Please contact your bank and ask for an EBICS access.
+
+The access should have **signature class T**, meaning that you can only transfer documents but not sign them. This way, your ERPNext instance will be able to fetch your bank transactions, but cannot initiate any payments.
+
+Your bank may ask you to sign an agreement for the EBICS access. Your bank may charge a one-time fee as well as a monthly fee for this service. In our experience, the one-time fee is around 20,00 € and the monthly fee is around 8,00 €.
+
+Once the agreement is signed, your bank will send a letter with the EBICS parameters to your address. This letter will contain the following information:
+
+- Host ID / Hostname
+- EBICS URL / URL für EBICS-Zugang
+- Partner ID / Host Kunden-ID
+- User ID
+- Cipher key / Chiffrierschlüssel
+- Authentication key / Authentifikationsschlüssel
+
+Please make sure you have this information at hand before proceeding.
+
+## Set up the Bank
+
+If you don't have one already, please create a new **Bank** in ERPNext and enter the following information:
+
+- _Bank Name_: The name of your bank (doesn't have to be precise, use something easily recognizable)
+- _EBICS Host ID_: The _Host ID_ from the bank's letter
+- _EBICS URL_: The _EBICS URL_ from the bank's letter
+
+If you already have a suitable **Bank** record, just edit it and fill in the EBICS information.
+
+## Set up the Bank Account
+
+If you don't have one already, please create a new **Bank Account** in ERPNext and enter the following information:
+
+- _Account Name_: The name of the bank account (doesn't have to be precise, use something easily recognizable)
+- _Is Company Account_: Activate this checkbox
+- _Company_: Select the company that owns the bank account
+- _Company Account_: Select accounting account that represents the bank account
+- _Bank_: Select the **Bank** you created in the previous step
+- _IBAN_: The IBAN of the bank account, without spaces. This is important for the EBICS communication, as it's used to identify the account from the data received from the bank.
+
+If you already have a suitable **Bank Account** record, just make sure it matches the above requirements.
+
+## Configure the Banking Settings
+
+Please go to **Banking Settings** and enter the following information:
+
+- _Admin URL_: https://banking.alyf.de
+- _Enabled_: Activate this checkbox
+- _Use EBICS_: Activate this checkbox
+
+Please fill in the following information we have sent you by email. If you didn't sign up yet, you can do so at [banking.alyf.de](https://banking.alyf.de/banking-pricing).
+
+- _Customer ID_
+- _Portal API Token_
+- _Fintech Licensee Name_
+- _Fintech License Key_
+
+The _Customer ID_ and _Portal API Token_ are used to identify your subscription and enables your ERPNext instance to communicate with our servers.
+
+The _Fintech Licensee Name_ and _Fintech License Key_ are used for unlocking the ebics library, which is a proprietary third party software we are licensing for you.
+
+**Note**: Neither we nor the developers of the ebics library will have access to your EBICS keys or your bank account data. All sensitive data is transferred directly between your ERPNext instance and your bank and stored only on your ERPNext instance.
+
+## Create a new EBICS User
+
+**Note**: We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
+
+Please create a new **EBICS User** in ERPNext and enter the following information:
+
+- _Full Name_: The name of the person in whose name the EBICS access was granted
+- _Company_: The company that owns the bank account
+- _Bank Account_: The bank account you created above
+- _Bank_: The bank you created above
+- _Partner ID_: The _Partner ID_ from the bank's letter
+- _User ID_: The _User ID_ from the bank's letter
+- _Needs Cerificate_: This is untested and should usually be left unchecked. If you are based in France, you may need to aktivate this option.
+
+Please save the **EBICS User** record and click the "Initialize" button. This will create your keys for the EBICS communication and transmit them to your bank.
+
+### EBICS Initialization Letter
+
+After clicking the "Initialize" button, you will find an "EBICS initialization letter" attached in the sidebar. Please print this letter, sign it, and send it to your bank. Your bank will use this letter to verify the keys that were transmitted electronically. Once the bank has verified the keys, you can proceed with the next steps.
+
+### Verify Bank Keys
+
+After the bank has verified the keys, it's your turn to verify the bank's keys. In the first letter you receive from the bank, you will find a fingerprint of the bank's keys. Please click on "Verify Bank Keys" in the **EBICS User** record. Your ERPNext instance will fetch the bank's keys and show them to you. Please compare the fingerprint with the one you received from the bank. If they match, click "Yes" to confirm the bank's keys. If they don't match, please click "No" and contact your bank.
+
+If everything went well, you should see the fields _Initialized_ and _Bank Keys Activated_ both enabled. This means you are now ready to download your bank statements.
+
+## Download Bank Statements
+
+> Before syncing your bank transactions, consider setting up ["Automatic Party Matching"](https://docs.erpnext.com/docs/user/manual/en/bank-reconciliation#3-2-3-automatic-party-matching-for-bank-transactions) to improve the bank reconciliation experience. Please go through the link to determine if this feature benefits your organization.
+
+Bank statements can be manually or automatically downloaded.
+
+### Manually fetching transactions
+
+To manually fetch transactions, please open the **EBICS User** record and click on "Download Bank Statements". You'll see a popup where you can select the date range for the transactions you want to download. Please click "Submit" to start the download.
+
+After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
