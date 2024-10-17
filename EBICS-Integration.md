@@ -108,3 +108,6 @@ If everything went well, you should see the fields _Initialized_ and _Bank Keys 
 To manually fetch transactions, please open the **EBICS User** record and click on "Download Bank Statements". You'll see a popup where you can select the date range for the transactions you want to download. Please click "Submit" to start the download.
 
 After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
+
+> [!NOTE]
+> If you're switching from our previous banking provider (Kosma), please take special care to make sure that the dates do not overlap. Since the transaction ID's from both services are different, we cannot avoid duplicate **Bank Transactions** if you re-download date ranges via EBICS that have already been downloaded via Kosma.
