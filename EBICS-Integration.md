@@ -105,10 +105,6 @@ If everything went well, you should see the fields _Initialized_ and _Bank Keys 
 
 > Before syncing your bank transactions, consider setting up ["Automatic Party Matching"](https://docs.erpnext.com/docs/user/manual/en/bank-reconciliation#3-2-3-automatic-party-matching-for-bank-transactions) to improve the bank reconciliation experience. Please go through the link to determine if this feature benefits your organization.
 
-Bank statements can be manually or automatically downloaded.
-
-### Manually fetching transactions
-
 To manually fetch transactions, please open the **EBICS User** record and click on "Download Bank Statements". You'll see a popup where you can select the date range for the transactions you want to download. Please click "Submit" to start the download.
 
 After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
