@@ -108,8 +108,8 @@ After a while (not more than a few minutes), you should see new entries in your 
 
 ## Migrate from Klarna Kosma
 
-If you are switching from our previous banking provider (Klarna Kosma) to EBICS, please take special care to ensure that the dates don't overlap. The transaction ID's of both services are different. If you re-download date ranges via EBICS that have already been downloaded via Kosma, we cannot avoid duplicates.
+If you are switching from our previous banking provider (Klarna Kosma) to EBICS, please take special care to ensure that the dates don't overlap. Both services use different transaction IDs. If you re-download date ranges via EBICS that have already been downloaded via Kosma, we cannot avoid duplicates.
 
 Once your EBICS setup is complete, please set the _Start Date_ in your **EBICS User** and disable "Klarna Kosma" in the **Banking Settings**.
 
-For example, let's assume the last sync via Klarna Kosma was for yesterday's transactions. Today I verify my bank's keys and set the _Start Date_ to the current date. At the same time, I disable "Klarna Kosma" in the **Banking Settings**. Tomorrow I can download today's bank statements via EBICS.
+For example, let's assume the last sync via Klarna Kosma was for yesterday's transactions. Today, I verify my bank's keys and set the _Start Date_ to the current date. At the same time, I disable "Klarna Kosma" in the **Banking Settings**. Tomorrow, I can download today's bank statements via EBICS.
