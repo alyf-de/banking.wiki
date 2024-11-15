@@ -76,25 +76,27 @@ Please create a new **EBICS User** in ERPNext and enter the following informatio
 - _User ID_: The _User ID_ from the bank's letter
 - _Needs Certificate_: This is untested and should usually be left unchecked. If you are based in France, you may need to activate this option.
 
-Please save the **EBICS User** record and click the "Initialize" button. You will be prompted to enter a _Passphrase_ and a _Signature Passphrase_. The _Passphrase_ is required to decrypt your keyring for any communication with the bank. The _Signature Passphrase_ is only required when uploading data to your bank. You can optionally store the _Passphrase_ in ERPNext to enabled automated regular downloads of your bank statements. After setting you passwords, please click on "Initialize". This will create your keys for the EBICS communication and transmit them to your bank.
+Please save the **EBICS User** record and click the "Initialize" button. You will be prompted to enter a _Passphrase_ and a _Signature Passphrase_. The _Passphrase_ is required to decrypt your keyring for any communication with the bank. The _Signature Passphrase_ is only required when uploading data to your bank.
+You can optionally store the _Passphrase_ in ERPNext to enabled automated regular downloads of your bank statements. If you do not want to store your password, you'll be prompted every time it is required.
+After setting you passwords, please click on "Initialize". This will create your keys for the EBICS communication and transmit them to your bank.
 
 > [!NOTE]
 > We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
 
 ### EBICS Initialization Letter
 
-After clicking the "Initialize" button, you will find an "EBICS initialization letter" attached in the sidebar. Please print this letter, sign it, and send it to your bank. Your bank will use this letter to verify the keys that were transmitted electronically. Once the bank has verified the keys, you can proceed with the next steps.
+After clicking the "Initialize" button, you will find an "EBICS initialization letter" attached in the sidebar. Please sign this letter and send it to your bank (email or fax might be accepted). Your bank will use this letter to verify the keys that were transmitted electronically. Once the bank has verified the keys, you can proceed with the next steps.
 
 ![ini_letter](https://github.com/user-attachments/assets/9d9c125c-35d6-42ec-85b7-1e6edf08fa8f)
 
 ### Verify Bank Keys
 
-After the bank has verified the keys, it's your turn to verify the bank's keys. In the first letter you receive from the bank, you will find a fingerprint of the bank's keys. Please click on "Verify Bank Keys" in the **EBICS User** record. Your ERPNext instance will fetch the bank's keys and show them to you. Please compare the fingerprint with the one you received from the bank. If they match, click "Yes" to confirm the bank's keys. If they don't match, please click "No" and contact your bank.
+After the bank has verified the keys, it's your turn to verify the bank's keys. In the first letter you've received from your bank, you will find a fingerprint of the bank's keys. Please click on "Verify Bank Keys" in the **EBICS User** record. Your ERPNext instance will fetch the bank's keys and show them to you. Please compare the fingerprint with the one you received from the bank. If they match, click "Yes" to confirm the bank's keys. If they don't match, please click "No" and contact your bank.
 
 ![confirm_bank_keys](https://github.com/user-attachments/assets/5a70fc01-236e-4d0e-8778-3da17d21c93f)
 
 
-If everything went well, you should see the fields _Initialized_ and _Bank Keys Activated_ both enabled. This means you are now ready to download your bank statements.
+If everything went well, you should see that the checkboxes _Initialized_ and _Bank Keys Activated_ are both enabled. This means you are now ready to download your bank statements.
 
 ## Download Bank Statements
 
@@ -104,9 +106,10 @@ To manually fetch transactions, please open the **EBICS User** record and click 
 
 After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
 
-> [!WARNING]
-> If you are switching from our previous banking provider (Kosma), please take special care to ensure that the dates don't overlap. As the transaction ID's of both services are different, we cannot avoid duplicate bank transactions if you re-download date ranges via EBICS that have already been downloaded via Kosma.
+## Migrate from Klarna Kosma
 
-## Secret keys
+If you are switching from our previous banking provider (Klarna Kosma) to EBICS, please take special care to ensure that the dates don't overlap. The transaction ID's of both services are different. If you re-download date ranges via EBICS that have already been downloaded via Kosma, we cannot avoid duplicates.
 
-Your EBICS keyring, which contains your encrypted keys as well as your bank's public keys is stored under `[YOUR_BENCH]/sites/[YOUR_SITE]/ebics_keyring.json`. Thus, it will usually not be included in your regular site backups.
+Once your EBICS setup is complete, please set the _Start Date_ in your **EBICS User** and disable "Klarna Kosma" in the **Banking Settings**.
+
+For example, let's assume the last sync via Klarna Kosma was for yesterday's transactions. Today I verify my bank's keys and set the _Start Date_ to the current date. At the same time, I disable "Klarna Kosma" in the **Banking Settings**. Tomorrow I can download today's bank statements via EBICS.
