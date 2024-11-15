@@ -1,6 +1,3 @@
-> [!WARNING]
-> This feature is still in development and might not be available for you yet.
-
 EBICS (Electronic Banking Internet Communication Standard) allows companies to manage payments across multiple banks using a single, secure system. Widely used in Europe, EBICS is an open standard compatible with many ERP systems, making it easy for businesses to handle multi-bank payments and cash management.
 
 ## Configure the Banking Settings
@@ -9,18 +6,16 @@ Please go to **Banking Settings** and enter the following information:
 
 - _Admin URL_: https://banking.alyf.de
 - _Enabled_: Activate this checkbox
-- _Use EBICS_: Activate this checkbox
+- _Enable EBICS_: Activate this checkbox
 
 Please fill in the following information we have sent you by email. If you didn't sign up yet, you can do so at [banking.alyf.de](https://banking.alyf.de/banking-pricing).
 
 - _Customer ID_
 - _Portal API Token_
-- _Fintech Licensee Name_
-- _Fintech License Key_
 
 The _Customer ID_ and _Portal API Token_ are used to identify your subscription and enables your ERPNext instance to communicate with our servers.
 
-The _Fintech Licensee Name_ and _Fintech License Key_ are used for unlocking the ebics library, which is a proprietary third party software we are licensing for you.
+The fields _Fintech Licensee Name_ and _Fintech License Key_ are automatically fetched from our backend server. These are used for unlocking the ebics library, which is a proprietary third party software that we are licensing for you.
 
 > [!NOTE]
 > Neither we nor the developers of the ebics library will have access to your EBICS keys or your bank account data. All sensitive data is transferred directly between your ERPNext instance and your bank and stored only on your ERPNext instance.
@@ -79,9 +74,9 @@ Please create a new **EBICS User** in ERPNext and enter the following informatio
 - _Bank_: The bank you created above
 - _Partner ID_: The _Partner ID_ from the bank's letter
 - _User ID_: The _User ID_ from the bank's letter
-- _Needs Cerificate_: This is untested and should usually be left unchecked. If you are based in France, you may need to aktivate this option.
+- _Needs Certificate_: This is untested and should usually be left unchecked. If you are based in France, you may need to activate this option.
 
-Please save the **EBICS User** record and click the "Initialize" button. This will create your keys for the EBICS communication and transmit them to your bank.
+Please save the **EBICS User** record and click the "Initialize" button. You will be prompted to enter a _Passphrase_ and a _Signature Passphrase_. The _Passphrase_ is required to decrypt your keyring for any communication with the bank. The _Signature Passphrase_ is only required when uploading data to your bank. You can optionally store the _Passphrase_ in ERPNext to enabled automated regular downloads of your bank statements. After setting you passwords, please click on "Initialize". This will create your keys for the EBICS communication and transmit them to your bank.
 
 > [!NOTE]
 > We will receive and store your _Host ID_, _Partner ID_, and _User ID_. We use this information to buy a license for the ebics library on your behalf. Once you delete the **EBICS User** record, we will at the same time revoke the license and delete the information from our servers.
