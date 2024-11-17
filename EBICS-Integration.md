@@ -1,25 +1,5 @@
 EBICS (Electronic Banking Internet Communication Standard) allows companies to manage payments across multiple banks using a single, secure system. Widely used in Europe, EBICS is an open standard compatible with many ERP systems, making it easy for businesses to handle multi-bank payments and cash management.
 
-## Configure the Banking Settings
-
-Please go to **Banking Settings** and enter the following information:
-
-- _Admin URL_: https://banking.alyf.de
-- _Enabled_: Activate this checkbox
-- _Enable EBICS_: Activate this checkbox
-
-Please fill in the following information we have sent you by email. If you didn't sign up yet, you can do so at [banking.alyf.de](https://banking.alyf.de/banking-pricing).
-
-- _Customer ID_
-- _Portal API Token_
-
-The _Customer ID_ and _Portal API Token_ are used to identify your subscription and enables your ERPNext instance to communicate with our servers.
-
-The fields _Fintech Licensee Name_ and _Fintech License Key_ are automatically fetched from our backend server. These are used for unlocking the ebics library, which is a proprietary third party software that we are licensing for you.
-
-> [!NOTE]
-> Neither we nor the developers of the ebics library will have access to your EBICS keys or your bank account data. All sensitive data is transferred directly between your ERPNext instance and your bank and stored only on your ERPNext instance.
-
 ## Ask your bank for an EBICS access
 
 Please contact your bank and ask for an EBICS access.
@@ -40,6 +20,26 @@ Once the agreement is signed, your bank will send a letter with the EBICS parame
 Please make sure you have this information at hand before proceeding.
 
 ![bank_params](https://github.com/user-attachments/assets/5c87ea4d-4dac-45ea-a978-e741ecb2e21e)
+
+## Configure the Banking Settings
+
+Please go to **Banking Settings** and enter the following information:
+
+- _Admin URL_: https://banking.alyf.de
+- _Enabled_: Activate this checkbox
+- _Enable EBICS_: Activate this checkbox
+
+Please fill in the following information we have sent you by email. If you didn't sign up yet, you can do so at [banking.alyf.de](https://banking.alyf.de/banking-pricing).
+
+- _Customer ID_
+- _Portal API Token_
+
+The _Customer ID_ and _Portal API Token_ are used to identify your subscription and enables your ERPNext instance to communicate with our servers.
+
+The fields _Fintech Licensee Name_ and _Fintech License Key_ are automatically fetched from our backend server. These are used for unlocking the ebics library, which is a proprietary third party software that we are licensing for you.
+
+> [!NOTE]
+> Neither we nor the developers of the ebics library will have access to your EBICS keys or your bank account data. All sensitive data is transferred directly between your ERPNext instance and your bank and stored only on your ERPNext instance.
 
 ## Set up the Bank
 
