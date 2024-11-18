@@ -1,3 +1,6 @@
+> [!WARNING]
+> The "Klarna Kosma" integration will be discontinued at the end of 2024. Please use our EBICS integration.
+
 ## Configure the Banking Settings
 
 Go to **Banking Settings**:
