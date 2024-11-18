@@ -1,5 +1,5 @@
 > [!WARNING]
-> The "Klarna Kosma" integration will be discontinued at the end of 2024. Please use our EBICS integration.
+> The "Klarna Kosma" integration will be discontinued at the end of 2024. Please use our [EBICS integration](https://github.com/alyf-de/banking/wiki/EBICS-Integration).
 
 ## Configure the Banking Settings
 
