@@ -6,6 +6,14 @@ Please contact your bank and ask for an EBICS access.
 
 The access should have **signature class T**, meaning that you can only transfer documents but not sign them. This way, your ERPNext instance will be able to fetch your bank transactions, but cannot initiate any payments.
 
+The following order types are required:
+
+Type | Description | Remark
+-----|-------------|:-----------:
+camt.053 | Bank statements for completed days | 
+camt.052 | Intraday bank transactions | optional
+camt.054 | Details for itemising bulk transfers | optional
+
 Your bank may ask you to sign an agreement for the EBICS access. Your bank may charge a one-time fee as well as a monthly fee for this service. In our experience, the one-time fee is around 20,00 € and the monthly fee is around 8,00 €.
 
 Once the agreement is signed, your bank will send a letter with the EBICS parameters to your address. This letter will contain the following information:
