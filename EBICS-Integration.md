@@ -121,3 +121,13 @@ If you are switching from our previous banking provider (Klarna Kosma) to EBICS,
 Once your EBICS setup is complete, please set the _Start Date_ in your **EBICS User** and disable "Klarna Kosma" in the **Banking Settings**.
 
 For example, let's assume the last sync via Klarna Kosma was for yesterday's transactions. Today, I verify my bank's keys and set the _Start Date_ to the current date. At the same time, I disable "Klarna Kosma" in the **Banking Settings**. Tomorrow, I can download today's bank statements via EBICS.
+
+## Common issues
+
+### No bank transactions downloaded for the current day
+
+Possible error message: `EBICS_NO_DOWNLOAD_DATA_AVAILABLE`
+
+This error message means that the bank does not have any account statements available to download for the requested period.
+
+This usually happens if you only want to download for the current day, but the account statements are only made available for completed days. We are still working on the implementation for intraday data.
