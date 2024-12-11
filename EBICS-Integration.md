@@ -131,4 +131,4 @@ Possible error message: `EBICS_NO_DOWNLOAD_DATA_AVAILABLE`
 This means that the bank does not have any account statements available to download for the requested period. This can happen when:
 
 - Your bank does not yet supply account statements in camt.053 format. Please ask them to enable these statements for your account.
-- You want to download transactions for the current day, but the account statements are only made available for completed days.
+- You want to download transactions for the current day, but the account statements are only made available for completed days. Try downloading bank statements for past dates.
