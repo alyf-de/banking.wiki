@@ -124,7 +124,7 @@ For example, let's assume the last sync via Klarna Kosma was for yesterday's tra
 
 ## Common issues
 
-### No bank transactions downloaded for the current day
+### No bank transactions downloaded
 
 Possible error message: `EBICS_NO_DOWNLOAD_DATA_AVAILABLE`
 
