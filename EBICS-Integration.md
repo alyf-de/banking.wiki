@@ -128,8 +128,7 @@ For example, let's assume the last sync via Klarna Kosma was for yesterday's tra
 
 Possible error message: `EBICS_NO_DOWNLOAD_DATA_AVAILABLE`
 
-This error message means that the bank does not have any account statements available to download for the requested period.
+This means that the bank does not have any account statements available to download for the requested period. This can happen when:
 
-This usually happens if you only want to download for the current day, but the account statements are only made available for completed days. We are still working on the implementation for intraday data.
-
-Solution: try downloading data for past dates only.
+- Your bank does not yet supply account statements in camt.053 format. Please ask them to enable these statements for your account.
+- You want to download transactions for the current day, but the account statements are only made available for completed days.
