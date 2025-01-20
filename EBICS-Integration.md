@@ -9,7 +9,7 @@ The access should have **signature class T**, meaning that you can only transfer
 The following order types are required:
 
 Type | Description | Remark
------|-------------|:-----------:
+-----|-------------|:-----------
 camt.053 | Bank statements for completed days | 
 camt.052 | Intraday bank transactions | optional
 camt.054 | Details for itemising bulk transfers | optional
@@ -114,6 +114,8 @@ To manually fetch transactions, please open the **EBICS User** record and click 
 
 After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
 
+If you have _Intraday Sync_ (camt.052) enabled for your account, we'll try to fetch new transactions four times a day, at 6:30, 10:30, 14:30 and 18:30. This is in addition to the daily (camt.053) sync.
+
 ## Migrate from Klarna Kosma
 
 If you are switching from our previous banking provider (Klarna Kosma) to EBICS, please take special care to ensure that the dates don't overlap. Both services use different transaction IDs. If you re-download date ranges via EBICS that have already been downloaded via Kosma, we cannot avoid duplicates.
@@ -132,3 +134,7 @@ This means that your bank has not made any account statements available, for the
 
 - Your bank does not yet supply account statements in camt.053 format. Please ask them to enable these statements for your account.
 - You're trying to download transactions for the current day, but the account statements are only made available for completed days. Try downloading bank statements for past dates.
+
+### Bank Account not found for IBAN
+
+This message in you error log means that we received transactions from your bank, but a corresponding **Bank Account** has not been configured in ERPNext. See https://github.com/alyf-de/banking/wiki/EBICS-Integration#set-up-the-bank-account
