@@ -13,3 +13,5 @@ You can import your **Bank Transactions** from [WISE](https://wise.com/) and rec
 5. The transactions from the file will be added as **Bank Transactions** against the selected **Bank Account** in ERPNext.
 
 You can now go ahead with the bank reconciliation or import additional accounts.
+
+Note: reconciliation becomes much easier when you record receivables/payables in the same currency as the bank account that is used for payment.
