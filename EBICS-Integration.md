@@ -134,6 +134,7 @@ This means that your bank has not made any account statements available, for the
 
 - Your bank does not yet supply account statements in camt.053 format. Please ask them to enable these statements for your account.
 - You're trying to download transactions for the current day, but the account statements are only made available for completed days. Try downloading bank statements for past dates.
+- You have a staging site that uses the same EBICS User. Both sites try to download the data but the Bank responds only to the first request. If you want to use EBICS on your staging site, you need a second EBICS User. Otherwise, you should disable EBICS for your staging site via **Banking Settings** or (`common_`)`site_config.json`: `"disable_ebics": true`.
 
 ### Bank Account not found for IBAN
 
