@@ -1,4 +1,4 @@
-# ERPNext
+# [ERPNext](https://github.com/frappe/erpnext)
 
 If ERPNext is installed, you can reconcile **Bank Transactions** against **Payment Entry** and **Journal Entry**. These are deemed "paid" vouchers - the **Bank Transaction** is already booked and only needs to be allocated.
 
