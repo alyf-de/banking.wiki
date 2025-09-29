@@ -7,3 +7,11 @@ To enable this feature, the banking app adds a field _Employee Bank Account_ to 
 # [Mint](https://github.com/The-Commit-Company/mint)
 
 Mint features a dedicated UI for bank reconciliation. It has some features we're lacking (e.g. an "undo" button) and lacks some features we have (e.g. matching voucher number and bank transaction purpose). All **Bank Transactions** synced via EBICS or imported manually (CAMT, MT940) can just as well be reconciled via mint.
+
+# [HRMS](https://github.com/frappe/hrms)
+
+If HRMS is installed, you can reconcile **Bank Transactions** against unpaid **Expense Claims**.
+
+# [Lending](https://github.com/frappe/lending)
+
+If Lending is installed, you can – in theory – reconcile **Bank Transactions** against **Loan Repayment** and **Loan Disbursement**. Note that this features is, to our knowledge at the time, unused and untested.
