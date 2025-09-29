@@ -14,4 +14,4 @@ If HRMS is installed, you can reconcile **Bank Transactions** against unpaid **E
 
 # [Lending](https://github.com/frappe/lending)
 
-If Lending is installed, you can – in theory – reconcile **Bank Transactions** against **Loan Repayment** and **Loan Disbursement**. Note that this features is, to our knowledge at the time, unused and untested.
+If Lending is installed, you can – in theory – reconcile **Bank Transactions** against **Loan Repayment** and **Loan Disbursement**. Note that this features is, to our knowledge at the time, unused and untested. Let us know if you need this feature.
