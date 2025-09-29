@@ -23,3 +23,19 @@ If HRMS is installed, you can reconcile **Bank Transactions** against unpaid **E
 # [Lending](https://github.com/frappe/lending)
 
 If Lending is installed, you can – in theory – reconcile **Bank Transactions** against **Loan Repayment** and **Loan Disbursement**. Note that this features is, to our knowledge at the time, unused and untested. Let us know if you need this feature.
+
+# Your app
+
+The banking app makes use of the following hooks:
+
+- `bank_reconciliation_doctypes` (`list[str]`)
+
+    List of DocTypes that should be shown in the bank reconciliation UI.
+
+- `get_matching_queries` (`str`)
+
+    Dotted path to a function with a signature [like this](https://github.com/alyf-de/banking/blob/af6a149d5c3819d17c3abaca5c8c1b1b21d90bbe/banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/bank_reconciliation_tool_beta.py#L562-L575). It is called when the user selects a **Bank Transaction** in the reconciliation tool. It should return a list of `frappe.qb` queries (e.g. one per DocType) for your app's vouchers matching the selected **Bank Transaction**.
+
+- `get_payment_entries` (`str`)
+
+    Dotted path to a function with a signature [like this](https://github.com/alyf-de/banking/blob/af6a149d5c3819d17c3abaca5c8c1b1b21d90bbe/banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py#L22). It is called when the user clicks on "reconcile" in the reconciliation tool. It receives a Bank Transaction and a list of selected vouchers. It should return a list where your apps's unpaid vouchers have been replaced with appropriate Journal Entries or Payment Entries. Otherwise, you can just return `None` to leave things unchanged.
