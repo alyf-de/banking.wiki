@@ -1,5 +1,4 @@
-> ![NOTE]
-> This document mainly applies to v15+. For earlier versions, things may be different.
+> **NOTE**: This document mainly applies to v15+. For earlier versions, things may be different.
 
 # [ERPNext](https://github.com/frappe/erpnext)
 
