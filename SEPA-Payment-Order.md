@@ -144,20 +144,12 @@ When creating a **SEPA Payment Order** from **Purchase Invoice**:
 
 ## Employee Payments
 
-The system supports two types of employee payments:
+The system supports payment of **Purchase Invoices** to an **Employee** instead of to a **Supplier**. This can be related to a **Business Trip**, or independent, providing flexibility for expense reimbursements.
 
-### 1. Business Trip Reimbursements
-When a **Purchase Invoice** has:
-- `business_trip_employee` field populated
-- `pay_to_employee` checkbox enabled
+To enable payments to an **Employee**, a **Purchase Invoice** needs to meet these prerequisites:
 
-The payment will be directed to the employee instead of the supplier.
-
-### 2. Direct Employee Payments (PR #282)
-Enables employee payments independent of business trips, providing flexibility for:
-- Expense reimbursements
-- Advance payments
-- Other employee-related payments
+- _Employee_ field populated
+- _Pay to Employee_ checkbox enabled
 
 ## Bank Account Management
 
