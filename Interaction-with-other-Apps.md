@@ -22,6 +22,8 @@ Mint features a dedicated UI for bank reconciliation. It has some features we're
 
 If HRMS is installed, you can reconcile **Bank Transactions** against unpaid **Expense Claims**.
 
+You can also create a **SEPA Payment Order** directly from an approved **Expense Claim** to reimburse the employee.
+
 # [Lending](https://github.com/frappe/lending)
 
 If Lending is installed, you can – in theory – reconcile **Bank Transactions** against **Loan Repayment** and **Loan Disbursement**. Note that this features is, to our knowledge at the time, unused and untested. Let us know if you need this feature.
@@ -41,3 +43,7 @@ The banking app makes use of the following hooks:
 - `get_payment_entries` (`str`)
 
     Dotted path to a function with a signature [like this](https://github.com/alyf-de/banking/blob/af6a149d5c3819d17c3abaca5c8c1b1b21d90bbe/banking/klarna_kosma_integration/doctype/bank_reconciliation_tool_beta/unpaid_vouchers.py#L22). It is called when the user clicks on "reconcile" in the reconciliation tool. It receives a Bank Transaction and a list of selected vouchers. It should return a list where your apps's unpaid vouchers have been replaced with appropriate Journal Entries or Payment Entries. Otherwise, you can just return `None` to leave things unchanged.
+
+- `before_reconcile` (client script handler)
+
+    A client-side handler on **Bank Reconciliation Tool Beta** that runs before reconciliation. Registered via `frappe.ui.form.on`, it receives `(frm, transaction, selected_vouchers)` and can return an object that is merged into the reconcile call's `extra_params`. This is used internally for the cross-currency reconciliation flow but can also be used by other apps to inject custom logic before reconciliation proceeds.
