@@ -81,7 +81,7 @@ The reconciliation will occur within the limits of the account and date filters 
 
 The **Bank Reconciliation Rule** DocType allows you to define filter-based rules that automatically create and reconcile a **Journal Entry** when a **Bank Transaction** is submitted.
 
-### How It Works
+**How It Works**:
 
 1. Create a **Bank Reconciliation Rule** from the sidebar or awesomebar
 2. Select the _Bank Account_ the rule applies to
