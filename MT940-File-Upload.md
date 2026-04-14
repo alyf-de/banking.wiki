@@ -38,6 +38,11 @@ File Handling
 - Upload one file at a time
 - Do not upload ZIP files directly - they will not work
 
+Encoding
+
+- The importer tries multiple character encodings (UTF-8, Latin-1, CP1252, etc.)
+- Files from banks that don't use UTF-8 should import correctly without manual conversion
+
 ## Step-by-Step Instructions
 
 ### 1. Obtain MT940 Files from Your Bank
