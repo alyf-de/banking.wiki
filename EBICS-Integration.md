@@ -83,6 +83,7 @@ Please create a new **EBICS User** in ERPNext and enter the following informatio
 - _Partner ID_: The _Partner ID_ from the bank's letter
 - _User ID_: The _User ID_ from the bank's letter
 - _Needs Certificate_: This is untested and should usually be left unchecked. If you are based in France, you may need to activate this option.
+- _Download Batch Transactions_: If enabled, camt.054 files are downloaded alongside the regular camt.052/053 files and merged with them. This provides detailed line items for bulk transfers. Existing users who had _Split Batch Transactions_ enabled will have this activated automatically.
 
 Please save the **EBICS User** record and click the "Initialize" button. You will be prompted to enter a _Passphrase_ and a _Signature Passphrase_. The _Passphrase_ is required to decrypt your keyring for any communication with the bank. The _Signature Passphrase_ is only required when uploading data to your bank.
 You can optionally store the _Passphrase_ in ERPNext to enabled automated regular downloads of your bank statements. If you do not want to store your password, you'll be prompted every time it is required.
@@ -114,7 +115,11 @@ To manually fetch transactions, please open the **EBICS User** record and click 
 
 After a while (not more than a few minutes), you should see new entries in your **Bank Transaction** list.
 
-If you have _Intraday Sync_ (camt.052) enabled for your account, we'll try to fetch new transactions four times a day, at 6:30, 10:30, 14:30 and 18:30. This is in addition to the daily (camt.053) sync.
+The daily sync (camt.053) runs every 4 hours and checks whether a successful **EBICS Request** already exists for the previous day. If so, the sync is skipped for that user, avoiding duplicate downloads.
+
+If you have _Intraday Sync_ (camt.052) enabled for your account, intraday transactions are fetched hourly during business hours (7:00–18:00, Mon–Fri).
+
+> Swiss EBICS setups use order types Z52/Z53/Z54 instead of C52/C53/C54. This is handled automatically.
 
 ## Migrate from Klarna Kosma
 
@@ -123,6 +128,20 @@ If you are switching from our previous banking provider (Klarna Kosma) to EBICS,
 Once your EBICS setup is complete, please set the _Start Date_ in your **EBICS User** and disable "Klarna Kosma" in the **Banking Settings**.
 
 For example, let's assume the last sync via Klarna Kosma was for yesterday's transactions. Today, I verify my bank's keys and set the _Start Date_ to the current date. At the same time, I disable "Klarna Kosma" in the **Banking Settings**. Tomorrow, I can download today's bank statements via EBICS.
+
+## EBICS Request
+
+Each download creates an **EBICS Request** record that stores the raw response data and processing status.
+
+### Re-Import
+
+If transactions from a previous download need to be reprocessed (e.g. after a bug fix), you can click **Re-Import** on the **EBICS Request**. This re-runs the import logic using the stored response data without contacting the bank again.
+
+> If _Download Batch Transactions_ is enabled, the re-import only covers the data stored on that specific request. Batch detail from a separate camt.054 request is not automatically included.
+
+### Download Response Files
+
+You can download the raw XML files from any **EBICS Request** by clicking **Download response files**. The files are packaged as a ZIP archive, useful for archiving or troubleshooting.
 
 ## Common issues
 
