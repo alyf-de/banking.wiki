@@ -71,6 +71,15 @@ Many banks provide CAMT files as ZIP archives containing multiple XML files.
 - If processing fails for any transaction, the entire file import is rolled back
 - Error messages will be logged for troubleshooting
 
+### Batch Entries and Sub-Transactions
+
+CAMT files may contain batch entries with multiple sub-transactions (e.g. a bulk payment broken down into individual lines). Each sub-transaction receives a **unique transaction ID** based on:
+1. The bank-provided `TxId` reference (if available)
+2. A combination of the batch reference and a sub-transaction index
+3. A hash of the transaction details as a fallback
+
+> **Breaking change (v15-hotfix, Oct 2025):** Previously, batch sub-transactions could share the same ID, causing only the first line to be imported. After the fix, each sub-line gets a distinct ID. If you suspect missing sub-transactions from past imports, consider re-importing the affected CAMT files or EBICS requests.
+
 ## Common Issues
 
 **File Upload Fails**
