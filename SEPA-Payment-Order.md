@@ -63,6 +63,12 @@ SEPA Payment Orders enable users to:
 3. Click on _Actions_ → _SEPA Payment Order_
 4. All selected invoices will be combined into a single payment order
 
+### From an Expense Claim
+
+1. Navigate to an approved **Expense Claim** that has not been fully reimbursed
+2. Click on _Create_ → _SEPA Payment Order_
+3. The system creates one payment row with the outstanding amount, directed at the employee's bank account
+
 ## SEPA Payment Order Details
 
 ### Header Information
@@ -82,6 +88,15 @@ SEPA Payment Orders enable users to:
   - _Process as batch_: Multiple payments are grouped as a single booking
   
   > Note about Batch Booking: This setting controls the `BtchBookg` flag in the SEPA XML file. However, some banks may not properly respect this setting and might still process payments as a batch even when _Process individually_ is selected. If you need individual transaction visibility in your bank statements and this setting doesn't work as expected, contact your bank to understand their batch booking policies. This setting's behavior may also relate to the C54 format settings configured in your **EBICS User** profile.
+
+### Adding Recipients
+
+You can add payment rows using the **Add Recipient** button (visible in draft state). This opens a dialog where you select:
+- _DocType_: **Supplier** or **Employee**
+- _Name_: The specific party
+- Optionally: _Purpose_ and _Amount_
+
+The system automatically fills in the recipient's name and IBAN from their default **Bank Account**. Adding a row in the payments grid also triggers this dialog.
 
 ### Payment Details (SEPA Payment Child Table)
 
@@ -265,9 +280,18 @@ def sepa_payment_order_status_changed(doc, method, payment_schedule_row_name, st
 
 The banking app itself uses the hooks approach for **Purchase Invoice** (see `banking/hooks.py`).
 
+### Early Payment Discounts
+
+When a **Purchase Invoice** has a payment schedule with discount terms, the **SEPA Payment Order** can calculate discounted amounts based on the _Execution Date_:
+
+- If the execution date falls on or before the _Discount Date_ of a payment schedule row, the discounted amount is used
+- If no execution date is set, or it falls after the discount date, the full outstanding amount applies
+- Before submitting, the system warns if amounts have changed and prompts you to update them
+
 ### Security
 
-- Permission-based access control
+- **System Manager** and **Accounts Manager**: Full access to all **SEPA Payment Orders**
+- **Accounts User**: Can create, read, edit, and delete their own **SEPA Payment Orders** only
 - Passphrase protection for EBICS transmission
 - Audit trail via document versioning
 - Read-only fields for system-generated data
