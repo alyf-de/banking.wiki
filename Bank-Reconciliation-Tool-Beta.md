@@ -5,7 +5,9 @@ Once all your Bank Transactions are synced into ERPNext, you can reconcile them 
 Or simply search for **Bank Reconciliation Tool Beta** in the awesomebar.
 
 Once you are on the tool:
-- Select a Company and Bank Account
+- Select a Company and, optionally, a Bank Account
+- You can also filter by Bank to show transactions across all accounts of that bank
+- If no Bank Account is selected, each transaction row will display which account it belongs to
 - Make sure that the opening balance from ERPNext matches the opening balance of your Bank Statement.
 - Enter the Closing Balance of the Bank Statement.
 - Enter the date range to fetch unreconciled bank transactions
@@ -65,8 +67,41 @@ A voucher will be automatically created, **submitted** and fully reconciled agai
 
 If you want to edit more details in the voucher to be created, you can click on **Edit in Full Page** and you will be redirected to the voucher in the **Draft** state. You can edit this voucher and submit it.
 
+## Voucher Matching Defaults
+
+In **Banking Settings**, you can configure which voucher types are pre-selected in the **Match Voucher** tab via the _Voucher Matching Defaults_ table. This controls which filters (e.g. **Purchase Invoice**, **Sales Invoice**, **Bank Transaction**) are enabled by default when you open the reconciliation tool. Admins can adjust these defaults to match their typical workflow.
+
 ## Auto Reconcile
 
 The **Auto Reconcile** button at the very top of the tool automatically reconciles Bank Transactions and vouchers that have matching reference numbers.
 
 The reconciliation will occur within the limits of the account and date filters that are set.
+
+## Rule-Based Auto Booking
+
+The **Bank Reconciliation Rule** DocType allows you to define filter-based rules that automatically create and reconcile a **Journal Entry** when a **Bank Transaction** is submitted.
+
+### How It Works
+
+1. Create a **Bank Reconciliation Rule** from the sidebar or awesomebar
+2. Select the _Bank Account_ the rule applies to
+3. Define filters (any **Bank Transaction** field combination) using the filter builder
+4. Set the _Target Account_ (the counter-account for the **Journal Entry**)
+5. Optionally set a _Priority_ (higher priority rules are evaluated first)
+6. Submit the rule to activate it
+
+When a **Bank Transaction** is submitted and has remaining unallocated amount, the system evaluates all active rules for that bank account (ordered by _Priority_ descending). The **first matching rule** creates a **Journal Entry** of type "Bank Entry" that is automatically submitted and reconciled against the transaction.
+
+> Rules require that the _Bank Account_'s GL account and the _Target Account_ share the same currency. At least one filter must be defined.
+
+## Cross-Currency Reconciliation
+
+When reconciling a **Bank Transaction** against a voucher in a different currency (e.g. a USD bank transaction against a EUR invoice), a conversion dialog appears.
+
+The dialog allows you to:
+- Review the source amount (bank transaction side)
+- Set or adjust the exchange rate
+- See the target amount (voucher side) with automatic syncing
+- Preview the resulting exchange gain or loss
+
+Cross-currency reconciliation is limited to a single voucher at a time and supports **Sales Invoice**, **Purchase Invoice**, and **Expense Claim**.
